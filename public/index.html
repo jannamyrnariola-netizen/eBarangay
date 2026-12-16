@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>eBarangay: Barangay documents without the line</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner" id="site-header"></div></header>
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Get your barangay documents without the line.</h1>
+          <p class="lead">Request a clearance or certificate from your phone, then follow it from review to pickup. Staff update every step, so you know when to come.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="request-form.html">Request a document</a>
+            <a class="btn btn-ghost" href="login.html">Log in</a>
+          </div>
+        </div>
+        <article class="ticket" aria-label="Sample request">
+          <div class="ticket-head">
+            <div><p class="ticket-ref">Sample request eB-00042</p><h3>Barangay Clearance</h3></div>
+            <span class="chip status-ready-for-pickup">Ready for Pickup</span>
+          </div>
+          <ol class="tracker" aria-label="Progress">
+            <li class="done">Pending</li><li class="done">Under Review</li><li class="done">Approved</li><li class="current">Ready for Pickup</li><li>Released</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><h2>How it works</h2></div>
+        <ol class="steps">
+          <li><h3>Request</h3><p>Choose the document and tell us what it is for. Your details are already on file.</p></li>
+          <li><h3>Track</h3><p>Barangay staff review it. You see each status change and the expected release date.</p></li>
+          <li><h3>Pick up</h3><p>When it is ready for pickup, bring a valid ID to the barangay hall and pay the fee.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head"><h2>Documents you can request</h2><p class="muted">Senior citizens (60 and above) get 20% off any fee.</p></div>
+        <ul class="doc-list" id="doc-list"><li class="muted">Loading documents...</li></ul>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">eBarangay &copy; 2026. Barangay documents, online.</div></footer>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

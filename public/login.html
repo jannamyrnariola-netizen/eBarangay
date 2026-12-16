@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | eBarangay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="container header-inner" id="site-header"></div></header>
+  <main id="main" class="page">
+    <div class="page-narrow">
+      <div class="page-title"><h1>Log in</h1><p>Welcome back. Log in to request or track documents.</p></div>
+      <form class="panel" id="login-form" novalidate>
+        <p class="form-message" id="form-message" role="alert"></p>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><p class="field-error" id="email-error"></p></div>
+        <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required><p class="field-error" id="password-error"></p></div>
+        <button class="btn btn-primary btn-block" type="submit">Log in</button>
+        <p class="form-foot">No account yet? <a href="register.html">Register as a resident</a>.</p>
+      </form>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container">eBarangay &copy; 2026. Barangay documents, online.</div></footer>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
