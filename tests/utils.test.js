@@ -66,3 +66,15 @@ test('status transitions', () => {
   assert.equal(canTransition('Pending', 'Released'), false);
   assert.equal(canTransition('Released', 'Pending'), false);
 });
+
+test('registration rejects a password with no number', () => {
+  const { valid, errors } = validateRegistration(
+    { ...goodRegistration, password: 'OnlyLetters', confirmPassword: 'OnlyLetters' }, today);
+  assert.equal(valid, false);
+  assert.ok(errors.password);
+});
+
+test('registration rejects residents under 18', () => {
+  const { errors } = validateRegistration({ ...goodRegistration, birthdate: '2012-06-01' }, today);
+  assert.ok(errors.birthdate);
+});
