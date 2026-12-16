@@ -89,3 +89,18 @@ Suggested mapping: 1 = pages and ES6+ code, 2 = `public/js/utils/` and `tests/`,
 - **Port 3000 already in use:** set `PORT=3001` in `.env`.
 - **Port 3306 busy when starting MySQL:** another MySQL service is running. Stop it or change the port in XAMPP and `.env`.
 - **Fonts look different offline:** the Google Fonts link needs internet; the app falls back to system fonts.
+
+
+## Architecture (MVC)
+
+The front end follows the Model-View-Controller pattern, and each part lives in its own folder under `public/js/`.
+
+**Model** (`models/`): The models hold the data and handle all communication with the server. For example, `requestModel.js` sends requests to the API to create, list, cancel and update eBarangay requests, and `authModel.js` handles login, registration and logout. Models never touch the page, so they know nothing about buttons or HTML.
+
+**View** (`views/`): The views only draw things on the screen. For example, `requestView.js` builds the request ticket with its progress tracker, and `dashboardView.js` builds the staff table and status counts. Every piece of user text is escaped before it is shown, and views contain no business rules.
+
+**Controller** (`controllers/`): The controllers connect the two. They listen for clicks and form submissions, validate the input, call the model, and then pass the result to the view. For example, `requestController.js` reads the request form, calls `requestModel.createRequest`, and shows a message when it succeeds.
+
+**Shared rules** (`utils/`): Validation, fee computation and status rules are pure functions with no page or network code. Because of that, the browser uses them for instant feedback and the server uses the same files to check the data again, so the rules are written only once and covered by tests.
+
+**Why this structure:** Keeping drawing, data and logic apart makes each file small and easy to test, and a change in one place (for example, the look of the ticket) does not break the others.
